@@ -113,6 +113,7 @@
     sexWrap.appendChild(sexSel);
 
     var qualWrap = field('건강보험 자격', m.id + '-qual');
+    qualWrap.classList.add('field-qual');
     var qualSel = document.createElement('select');
     qualSel.id = m.id + '-qual';
     Object.keys(E.QUAL).forEach(function (k) {

@@ -93,7 +93,10 @@ main{max-width:980px;margin:0 auto;padding:0 16px 48px}
 .member .remove{margin-left:auto;background:none;border:0;color:var(--muted);font-size:13px;cursor:pointer;padding:4px 6px;border-radius:8px}
 .member .remove:hover{background:var(--card);color:var(--can)}
 .field-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-@media (max-width:700px){ .field-row{grid-template-columns:1fr 1fr} }
+@media (max-width:700px){
+  .field-row{grid-template-columns:1fr 1fr}
+  .field-row .field-qual{grid-column:1 / -1}
+}
 label.fl{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
 input[type=text],input[type=number],select{
   width:100%;padding:10px 11px;font-size:15px;color:var(--ink);background:var(--card);
