@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="검진플랜">
+  <rect width="64" height="64" rx="14" fill="#1e6b8f"/>
+  <rect x="12" y="16" width="40" height="36" rx="7" fill="none" stroke="#ffffff" stroke-width="3.4"/>
+  <path d="M12 27h40" stroke="#ffffff" stroke-width="3.4"/>
+  <path d="M23 10v10M41 10v10" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M23 40l5 5 12-13" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

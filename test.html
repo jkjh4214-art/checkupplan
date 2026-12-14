@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>검진플랜 — 단위 테스트</title>
+<style>
+  body{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0f1720;color:#e8f1f6;margin:0;padding:24px;line-height:1.6}
+  h1{font-size:18px;margin:0 0 6px}
+  .summary{font-size:15px;font-weight:700;margin:0 0 18px}
+  .ok{color:#5cd6a4}
+  .bad{color:#ff7b7b}
+  pre{white-space:pre-wrap;font-size:12.5px;background:#131f29;border:1px solid #22323d;border-radius:10px;padding:14px;margin:0}
+</style>
+</head>
+<body>
+<h1>검진플랜 단위 테스트</h1>
+<p class="summary" id="summary">실행 중…</p>
+<pre id="out"></pre>
+<script>
+  var __log = [];
+  var realLog = console.log;
+  console.log = function () {
+    var s = Array.prototype.slice.call(arguments).join(' ');
+    __log.push(s);
+  };
+  var results = { pass: 0, fail: 0, fails: [] };
+  var assertLib = {
+    strictEqual: function (a, b, m) { if (a !== b) throw new Error((m || '') + ' expected ' + JSON.stringify(b) + ' got ' + JSON.stringify(a)); },
+    deepStrictEqual: function (a, b, m) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error((m || '') + ' deep expected ' + JSON.stringify(b) + ' got ' + JSON.stringify(a)); },
+    ok: function (v, m) { if (!v) throw new Error((m || '') + ' not ok'); }
+  };
+  globalThis.assertLib = assertLib;
+  window.require = function (p) {
+    if (p.indexOf('engine') >= 0) return window.CheckupEngine;
+    if (p.indexOf('assert') >= 0) return assertLib;
+    return {};
+  };
+  window.process = { exit: function (code) {
+    window.__exit = code;
+    document.getElementById('summary').textContent = '통과 ' + results.pass + ' / 실패 ' + results.fail;
+    document.getElementById('summary').className = 'summary ' + (code ? 'bad' : 'ok');
+    document.getElementById('out').textContent = __log.join('\n') + (results.fails.length ? '\n\n' + results.fails.join('\n') : '');
+    window.__testDone = true;
+    window.__testSummary = { pass: results.pass, fail: results.fail, exit: code, fails: results.fails };
+  } };
+  // 테스트 파일의 t() 는 자체 카운터를 쓰므로, 실패 시 예외 메시지를 모읍니다.
+  window.__testFileLoaded = false;
+</script>
+<script src="engine.js"></script>
+<script src="engine.test.js"></script>
+<script>
+  // engine.test.js 가 process.exit 를 부르지 못한 경우(성공 경로) 대비
+  if (!window.__testDone) {
+    document.getElementById('summary').textContent = '테스트 파일이 종료 신호를 보내지 않았습니다: ' + __log.join(' | ');
+    window.__testSummary = { pass: -1, fail: -1, exit: 1, fails: ['no exit signal'] };
+  }
+</script>
+</body>
+</html>

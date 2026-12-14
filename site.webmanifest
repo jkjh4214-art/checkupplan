@@ -1,0 +1,14 @@
+{
+  "name": "검진플랜 — 가족 건강검진 캘린더",
+  "short_name": "검진플랜",
+  "description": "가족의 국가건강검진·6대 암검진 대상을 5년치 달력으로 정리하는 무료 웹 도구",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f9fb",
+  "theme_color": "#1e6b8f",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
