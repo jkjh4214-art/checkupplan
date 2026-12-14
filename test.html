@@ -39,11 +39,16 @@
   };
   window.process = { exit: function (code) {
     window.__exit = code;
-    document.getElementById('summary').textContent = '통과 ' + results.pass + ' / 실패 ' + results.fail;
+    var line = '';
+    for (var i = __log.length - 1; i >= 0; i--) {
+      if (/통과\s*\d+\s*\/\s*실패\s*\d+/.test(__log[i])) { line = __log[i]; break; }
+    }
+    document.getElementById('summary').textContent = line || ('통과 ? / 실패 ? (exit ' + code + ')');
     document.getElementById('summary').className = 'summary ' + (code ? 'bad' : 'ok');
     document.getElementById('out').textContent = __log.join('\n') + (results.fails.length ? '\n\n' + results.fails.join('\n') : '');
     window.__testDone = true;
-    window.__testSummary = { pass: results.pass, fail: results.fail, exit: code, fails: results.fails };
+    var m = line.match(/통과\s*(\d+)\s*\/\s*실패\s*(\d+)/);
+    window.__testSummary = { pass: m ? Number(m[1]) : -1, fail: m ? Number(m[2]) : -1, exit: code, line: line };
   } };
   // 테스트 파일의 t() 는 자체 카운터를 쓰므로, 실패 시 예외 메시지를 모읍니다.
   window.__testFileLoaded = false;
