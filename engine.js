@@ -49,11 +49,14 @@
       };
     }
     if (qual === 'medicaid' && age >= 66) {
+      var m66 = age === 66 || parityMatch(birth, year);
       return {
-        eligible: true,
+        eligible: m66,
         kind: '의료급여 생애전환기검진',
         age: age,
-        reason: '의료급여수급권자는 66세 이상부터 생애전환기검진을 2년마다 받습니다.'
+        reason: m66
+          ? '의료급여수급권자는 66세에 생애전환기검진을 받고, 그 뒤로는 2년마다 받습니다.'
+          : '의료급여수급권자는 66세 이상 생애전환기검진을 2년마다 받습니다. ' + year + '년은 차례가 아니고 다음 대상은 ' + nextGeneralYear(member, year) + '년입니다.'
       };
     }
     if (rule.cycle === 1) {

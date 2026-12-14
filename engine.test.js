@@ -159,6 +159,22 @@ t('폐암 74세 1952년생 2026 대상', () => {
   assert.ok(has(E.cancerScreenings({ birthYear: 1952, sex: 'M', qual: 'office', smoking30: true }, 2026), 'lung'));
 });
 
+t('의료급여 66세는 생애전환기검진', () => {
+  const r = E.generalCheckup({ birthYear: 1960, qual: 'medicaid' }, 2026);
+  assert.strictEqual(r.eligible, true);
+  assert.strictEqual(r.kind, '의료급여 생애전환기검진');
+});
+t('의료급여 68세 짝홀 일치(1958년생·2026년)는 대상', () => {
+  assert.strictEqual(E.generalCheckup({ birthYear: 1958, qual: 'medicaid' }, 2026).eligible, true);
+});
+t('의료급여 69세 짝홀 불일치(1958년생·2027년)는 비대상', () => {
+  assert.strictEqual(E.generalCheckup({ birthYear: 1958, qual: 'medicaid' }, 2027).eligible, false);
+});
+t('의료급여 65세는 일반건강검진 라벨', () => {
+  const r = E.generalCheckup({ birthYear: 1960, qual: 'medicaid' }, 2025);
+  assert.strictEqual(r.kind, '일반건강검진');
+});
+
 console.log('통과 ' + pass + ' / 실패 ' + fail);
 if (fail) console.log(fails.join('\n'));
 if (typeof process !== 'undefined' && process.exit) process.exit(fail ? 1 : 0);

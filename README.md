@@ -29,7 +29,7 @@ index.html   화면
 styles.css   스타일(모바일 우선, 다크모드, 인쇄 대응)
 engine.js    판정 로직(UMD — 브라우저/Node 공용)
 app.js       UI·저장·내보내기
-engine.test.js  단위 테스트 70건
+engine.test.js  단위 테스트 82건
 test.html    브라우저에서 실행하는 테스트 러너
 run_tests.py 로컬(quickjs) 실행용 하네스
 ```
