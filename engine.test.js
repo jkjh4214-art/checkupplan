@@ -126,6 +126,39 @@ t('ICS 날짜 형식', () => assert.ok(/DTSTART;VALUE=DATE:\d{8}/.test(ics)));
 t('ICS 알람 포함', () => assert.ok(ics.includes('BEGIN:VALARM')));
 t('ICS DTSTAMP 형식', () => assert.ok(ics.includes('DTSTAMP:20261215T000000Z')));
 
+
+// ── 66세 생애전환기 라벨 ─────────────────────────────────
+t('66세 사무직은 생애전환기검진으로 표시', () => {
+  const r = E.generalCheckup({ id: 'x', name: '부', birthYear: 1960, sex: 'F', qual: 'office' }, 2026);
+  assert.strictEqual(r.eligible, true);
+  assert.strictEqual(r.kind, '생애전환기검진');
+});
+t('66세 비사무직도 생애전환기검진', () => {
+  const r = E.generalCheckup({ id: 'x', name: '부', birthYear: 1960, sex: 'M', qual: 'nonoffice' }, 2026);
+  assert.strictEqual(r.kind, '생애전환기검진');
+});
+t('65세는 일반건강검진 라벨', () => {
+  const r = E.generalCheckup({ id: 'x', name: '부', birthYear: 1961, sex: 'M', qual: 'nonoffice' }, 2026);
+  assert.strictEqual(r.kind, '일반건강검진');
+});
+t('20세 미만 사유 문구에 나이 기준 포함', () => {
+  const r = E.generalCheckup({ id: 'x', name: '아이', birthYear: 2020, sex: 'F', qual: 'dependent' }, 2026);
+  assert.ok(/20세 이상부터 대상입니다/.test(r.reason));
+  assert.ok(/직장 피부양자/.test(r.reason));
+});
+t('1983년생 2026년 다음 연도는 2027', () => {
+  assert.strictEqual(E.nextGeneralYear({ birthYear: 1983, qual: 'office' }, 2026), 2027);
+});
+t('비사무직 다음 연도는 늘 다음 해', () => {
+  assert.strictEqual(E.nextGeneralYear({ birthYear: 1983, qual: 'nonoffice' }, 2026), 2027);
+});
+t('1986년생 2027년 일반검진 비대상', () => {
+  assert.strictEqual(E.generalCheckup({ birthYear: 1986, qual: 'office' }, 2027).eligible, false);
+});
+t('폐암 74세 1952년생 2026 대상', () => {
+  assert.ok(has(E.cancerScreenings({ birthYear: 1952, sex: 'M', qual: 'office', smoking30: true }, 2026), 'lung'));
+});
+
 console.log('통과 ' + pass + ' / 실패 ' + fail);
 if (fail) console.log(fails.join('\n'));
 if (typeof process !== 'undefined' && process.exit) process.exit(fail ? 1 : 0);

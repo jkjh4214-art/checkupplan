@@ -257,6 +257,13 @@
       reason.textContent = s.general.reason || '';
       card.appendChild(reason);
 
+      if (s.age >= 0 && s.age < 6) {
+        var baby = document.createElement('p');
+        baby.className = 'reason';
+        baby.textContent = '만 6세 미만은 일반검진 대신 영유아건강검진을 받습니다(생후 14일~71개월, 총 8회 · 별도 일정).';
+        card.appendChild(baby);
+      }
+
       cards.appendChild(card);
     });
 

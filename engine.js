@@ -45,7 +45,7 @@
         eligible: false,
         kind: null,
         age: age,
-        reason: rule.label + '은(는) ' + rule.minAge + '세 이상부터 대상입니다.'
+        reason: rule.minAge + '세 이상부터 대상입니다 · ' + rule.label
       };
     }
     if (qual === 'medicaid' && age >= 66) {
@@ -59,18 +59,19 @@
     if (rule.cycle === 1) {
       return {
         eligible: true,
-        kind: '일반건강검진',
+        kind: age === 66 ? '생애전환기검진' : '일반건강검진',
         age: age,
-        reason: '사무직이 아닌 직장가입자는 출생연도와 관계없이 해마다 받습니다.'
+        reason: '사무직이 아닌 직장가입자는 출생연도와 관계없이 해마다 받습니다.' + (age === 66 ? ' 66세는 생애전환기검진으로 인지기능·폐기능 등의 항목이 더해집니다.' : '')
       };
     }
     var hit = parityMatch(birth, year);
+    var isTurn = age === 66 ? '생애전환기검진' : '일반건강검진';
     return {
       eligible: hit,
-      kind: '일반건강검진',
+      kind: isTurn,
       age: age,
       reason: hit
-        ? '2년 주기 대상이라 ' + birth + '년생은 ' + year + '년(짝·홀 일치)이 검진 연도입니다.'
+        ? '2년 주기 대상이라 ' + birth + '년생은 ' + year + '년(짝·홀 일치)이 검진 연도입니다.' + (age === 66 ? ' 66세라 생애전환기검진으로 받습니다.' : '')
         : '2년 주기 대상이라 ' + birth + '년생은 ' + year + '년이 검진 연도가 아닙니다. 다음 대상은 ' + nextGeneralYear(member, year) + '년입니다.'
     };
   }
